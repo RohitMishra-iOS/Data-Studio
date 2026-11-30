@@ -1,0 +1,27 @@
+# Render blueprint: New → Blueprint → pick this repo. Studio then reaches MongoDB Atlas the same
+# way the DM server does. Fill in the secret values in the Render dashboard when asked.
+services:
+  - type: web
+    name: dm-data-studio
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: MONGODB_URI
+        sync: false            # same value as the DM server's MONGODB_URI
+      - key: MONGODB_DB
+        value: grpc_status
+      - key: STUDIO_DATABASES
+        value: grpc_status
+      - key: STUDIO_DB
+        value: dm_studio
+      - key: STUDIO_USERS
+        sync: false            # e.g. rohit:a-strong-password
+      - key: STUDIO_SECRET
+        generateValue: true
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
